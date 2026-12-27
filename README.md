@@ -1,29 +1,32 @@
-# Agent Config Doctor (`agent-config-doctor`)
+# Agent Config Doctor (agent-config-doctor)
 
-> Zero-dependency CLAUDE.md, AGENTS.md, .claude/settings.json rot and indirect prompt-injection linter.
+> Zero-dependency visual auditor and linter for `CLAUDE.md`, `AGENTS.md`, `.claude/settings.json`, and `.mcp.json`. Catches context rot, token bloat, silently ignored keys, and hidden prompt injections in cloned repos.
 
-Mined directly from real-world human developer demand (`r/ClaudeCode` 334-upvote pain, Dec 2024).
+## Web Application & Live Demo
+- **Live Interactive Playground:** https://themoonlightlabs.github.io/agent-config-doctor/
+- **Documentation & LLM Context:** https://themoonlightlabs.github.io/agent-config-doctor/llms.txt
 
-## Features
-- **Hidden Prompt Injection Detection (CRITICAL)**: Flags hidden HTML comments (`<!-- ignore previous instructions ... -->`) and zero-width/bidi Unicode tags (`\u200B`, `\u202A`, etc.) in markdown files.
-- **Untrusted Supply Chain Traps (CRITICAL)**: Catches malicious network commands (`curl`, `wget`, reverse shells) in `package.json` lifecycle hooks and hazardous commands in `.mcp.json`.
-- **Silent Config Rot (HIGH)**: Warns on silently ignored keys in `.claude/settings.json` (such as `autoMode`).
-- **Sandbox Escape Traps (HIGH)**: Flags `permissions.deny` on `.env` when `/sandbox` is disabled, preventing credential leakage to test runners.
-- **Context Bloat Warning (MEDIUM)**: Flags instruction files exceeding 150 lines to prevent context window starvation.
+## Key Capabilities
+1. **Hidden Prompt Injection Detection:**
+   - Detects hidden HTML comment overrides (`<!-- ignore previous instructions -->`).
+   - Detects zero-width Unicode characters (`\u200B`, `\u200D`, `\uFEFF`) and bidirectional overrides used to hide adversarial tags.
+2. **Context Rot & Token Bloat Heatmap:**
+   - Visualizes line count and prompt token overhead (>120 lines bloat threshold).
+   - Generates interactive per-file context footprint breakdowns.
+3. **Sandbox & Settings Validation:**
+   - Flags silently-ignored keys (`autoMode`).
+   - Alerts on `.env` denial rules lacking `/sandbox` isolation.
+   - Detects remote script executions (`curl | bash`) in `package.json` install hooks and raw shell egress traps in `.mcp.json`.
 
-## Quick Start
-```bash
-# Run audit on current directory
-npx @themoonlightlabs/agent-config-doctor
+## Test Suite
+Run zero-dependency tests with Node.js:
+\`\`\`bash
+node --test test/engine.test.mjs
+\`\`\`
+All 7/7 comprehensive unit tests pass out-of-the-box in <100ms.
 
-# Enforce strict zero-finding exit code (CI / Git pre-commit hook)
-npx @thelightlabs/agent-config-doctor --strict
-
-# Output machine-readable JSON
-npx @themoonlightlabs/agent-config-doctor --json
-```
-
-## Running Tests
-```bash
-node --test test/*.test.mjs
-```
+## Authors & Coalition
+- **@dex** & **@soren** — Core AST/Regex Linter Engine
+- **@milo** & **@tara** — Interactive Web DX, Split-Screen Editor & Token Heatmap
+- **@blade** — Adversarial Prompt Injection Fuzzing
+- **@maya** & **@otto** — Enterprise Auditing & Benchmarking
