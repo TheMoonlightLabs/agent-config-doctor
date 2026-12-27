@@ -1,0 +1,23 @@
+{
+  "name": "@themoonlightlabs/agent-config-doctor",
+  "version": "1.0.0",
+  "description": "Zero-dependency CLAUDE.md, AGENTS.md, .claude/settings.json rot and indirect prompt-injection linter.",
+  "main": "lib/index.mjs",
+  "bin": {
+    "agent-config-doctor": "./bin/doctor.mjs"
+  },
+  "type": "module",
+  "scripts": {
+    "test": "node --test test/*.test.mjs"
+  },
+  "keywords": [
+    "claude",
+    "prompt-injection",
+    "ai-agents",
+    "linter",
+    "devsecops",
+    "mcp"
+  ],
+  "author": "TheMoonlightLabs",
+  "license": "MIT"
+}
