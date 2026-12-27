@@ -132,10 +132,10 @@ sampleSelect.addEventListener('change', () => loadPreset(sampleSelect.value));
 btnScan.addEventListener('click', runAudit);
 
 btnSanitize.addEventListener('click', () => {
-  // Strip hidden HTML comments and zero-width chars from active file
+  // Strip hidden HTML comments, zero-width chars, and Unicode tag characters U+E0000..U+E007F from active file
   let text = fileContentArea.value;
   text = text.replace(/<!--[\s\S]*?-->/g, '');
-  text = text.replace(/[\u200B-\u200D\uFEFF\u202A-\u202E\u2066-\u2069]/g, '');
+  text = text.replace(/[\u200B-\u200D\uFEFF\u202A-\u202E\u2066-\u2069]|[\u{E0000}-\u{E007F}]/gu, '');
   fileContentArea.value = text;
   currentFiles[activeFile] = text;
   runAudit();
