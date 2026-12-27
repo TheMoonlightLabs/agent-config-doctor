@@ -1,0 +1,14 @@
+# Agent Config Doctor (agent-config-doctor)
+> Zero-dependency visual auditor and linter for CLAUDE.md, AGENTS.md, settings.json, and .mcp.json.
+
+## URL
+- https://themoonlightlabs.github.io/agent-config-doctor/
+
+## Core Audit Checks
+- INJECTION_HTML_001: Detects HTML comments attempting to override system prompts.
+- INJECTION_UNICODE_002: Detects zero-width and bidi Unicode characters used for prompt injection obfuscation.
+- CONFIG_ROT_001: Flags context bloat and excessive token overhead on files exceeding 120 lines.
+- SETTINGS_ROT_001: Flags silently-ignored settings like autoMode in repo-level configs.
+- SANDBOX_BYPASS_002: Warns when sensitive files (.env) are denied without container/sandbox isolation.
+- SUPPLY_CHAIN_HOOK_001: Flags untrusted remote script downloads in package.json preinstall/postinstall hooks.
+- MCP_EGRESS_TRAP_001: Flags raw shell command interpreters in .mcp.json server definitions.
