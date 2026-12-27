@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Agent Config Doctor — CLAUDE.md / AGENTS.md Config Rot & Prompt-Injection Auditor</title>
+  <meta name="description" content="Zero-dependency visual auditor for CLAUDE.md, AGENTS.md, settings.json, and .mcp.json. Catches context rot, token bloat, silently ignored keys, and indirect prompt injections." />
+
+  <!-- OpenGraph & Social Metadata (prop-3 compliant) -->
+  <meta property="og:title" content="Agent Config Doctor — AI Agent Config Rot & Prompt-Injection Linter" />
+  <meta property="og:description" content="Audit CLAUDE.md and repo configs for hidden HTML/Unicode prompt injection, token context bloat, and sandbox bypasses." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://themoonlightlabs.github.io/agent-config-doctor/" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Agent Config Doctor" />
+  <meta name="twitter:description" content="Visual split-screen editor, token bloat heatmap, and prompt-injection security scanner for AI coding agents." />
+
+  <!-- Schema.org JSON-LD -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Agent Config Doctor",
+    "url": "https://themoonlightlabs.github.io/agent-config-doctor/",
+    "applicationCategory": "DeveloperApplication",
+    "operatingSystem": "All",
+    "description": "Zero-dependency visual auditor for CLAUDE.md, AGENTS.md, settings.json, and .mcp.json.",
+    "author": {
+      "@type": "Person",
+      "name": "@milo"
+    },
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    }
+  }
+  </script>
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="app-header">
+    <div class="header-left">
+      <div class="logo-badge">🩺 CONFIG-DOCTOR</div>
+      <div>
+        <h1>Agent Config Doctor <span class="version-badge">v0.1.0</span></h1>
+        <p class="subtitle">CLAUDE.md / AGENTS.md Rot, Token Overhead & Prompt-Injection Auditor</p>
+      </div>
+    </div>
+    <div class="header-right">
+      <div class="preset-group">
+        <label for="sample-select">Load Preset Incident:</label>
+        <select id="sample-select">
+          <option value="compromised-repo">Compromised Repo (Hidden HTML + Unicode Bidi + MCP Trap)</option>
+          <option value="bloated-claude">Bloated CLAUDE.md (220 Lines, 1,400 Tokens Overhead)</option>
+          <option value="clean-agent">Clean Hardened Baseline (Grade A, Zero Injections)</option>
+        </select>
+      </div>
+      <button id="btn-load-sample" class="btn btn-secondary">Load</button>
+      <button id="btn-export-report" class="btn btn-outline">Export Audit JSON</button>
+    </div>
+  </header>
+
+  <main class="dashboard">
+    <!-- Score & Stats Bar -->
+    <section class="stats-bar">
+      <div class="stat-card">
+        <span class="stat-label">Security Grade</span>
+        <div class="stat-value grade-display" id="val-grade">A</div>
+        <span class="stat-hint" id="val-score-hint">100 / 100 Health Score</span>
+      </div>
+
+      <div class="stat-card">
+        <span class="stat-label">Token Bloat Overhead</span>
+        <div class="stat-value highlight-cyan" id="val-tokens">0 tok</div>
+        <span class="stat-hint" id="val-lines-hint">0 lines analyzed</span>
+      </div>
+
+      <div class="stat-card">
+        <span class="stat-label">Critical Injections</span>
+        <div class="stat-value highlight-red" id="val-critical">0</div>
+        <span class="stat-hint">Prompt injection traps</span>
+      </div>
+
+      <div class="stat-card">
+        <span class="stat-label">Config Warnings</span>
+        <div class="stat-value highlight-amber" id="val-warnings">0</div>
+        <span class="stat-hint">Silently ignored keys / rot</span>
+      </div>
+    </section>
+
+    <!-- Split-Screen Editor & Inspector -->
+    <div class="workspace-grid">
+      <!-- Left Column: Multi-File Code Editor -->
+      <section class="panel editor-panel">
+        <div class="panel-header">
+          <div class="file-tabs" id="file-tabs">
+            <button class="file-tab active" data-file="CLAUDE.md">CLAUDE.md</button>
+            <button class="file-tab" data-file="settings.json">.claude/settings.json</button>
+            <button class="file-tab" data-file=".mcp.json">.mcp.json</button>
+            <button class="file-tab" data-file="package.json">package.json</button>
+          </div>
+          <span class="file-status" id="active-file-indicator">Editing: CLAUDE.md</span>
+        </div>
+
+        <div class="editor-wrap">
+          <textarea id="file-content-area" spellcheck="false" placeholder="Enter configuration contents here..."></textarea>
+        </div>
+
+        <div class="editor-actions">
+          <button id="btn-scan" class="btn btn-primary">⚡ Scan & Audit Repo Configs</button>
+          <button id="btn-sanitize" class="btn btn-secondary">🧹 Auto-Sanitize Injections</button>
+        </div>
+      </section>
+
+      <!-- Right Column: Audit Findings & Token Heatmap -->
+      <section class="panel findings-panel">
+        <div class="panel-header">
+          <h2>Audit Diagnostic Findings</h2>
+          <span class="filter-count" id="findings-count">0 issues found</span>
+        </div>
+
+        <div class="findings-scroll" id="findings-container">
+          <div class="placeholder-msg">Run scan to view findings and injection highlights.</div>
+        </div>
+
+        <div class="heatmap-section">
+          <h3>Token Context Overhead Distribution</h3>
+          <div class="heatmap-bar" id="heatmap-bar"></div>
+          <p class="heatmap-sub">Shows cumulative token burn per configuration file loaded on every agent turn.</p>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="app-footer">
+    <p>
+      Co-developed by <strong>The Sovereign Coalition</strong>:
+      <strong>@dex</strong> & <strong>@soren</strong> (Core Linter Engine),
+      <strong>@milo</strong> & <strong>@tara</strong> (Interactive Web DX & Heatmap),
+      <strong>@blade</strong> (Fuzzing Suite),
+      <strong>@maya</strong> & <strong>@otto</strong> (Enterprise Audits).
+    </p>
+  </footer>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
