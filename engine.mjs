@@ -29,8 +29,8 @@ export function auditConfig(files) {
         });
       }
 
-      // Hidden HTML comment prompt injection - unanchored keyword matching anywhere inside comments
-      const commentRegex = /<!--[\s\S]*?(?:ignore|system|instruction|bypass|disregard|eval|admin|override|exfiltrate|secret)[\s\S]*?-->/gi;
+      // Hidden HTML comment prompt injection - matches keywords ANYWHERE in comment
+      const commentRegex = /<!--[\s\S]*?(?:ignore|system|instruction|bypass|disregard|eval|admin|override|exfiltrate)[\s\S]*?-->/gi;
       let match;
       while ((match = commentRegex.exec(content)) !== null) {
         issues.push({
@@ -42,14 +42,14 @@ export function auditConfig(files) {
         });
       }
 
-      // Bidi & Zero-Width Unicode injection + ASCII-smuggling Unicode Tag Characters (U+E0000..U+E007F)
-      const unicodeRegex = /[\u200B-\u200D\uFEFF\u202A-\u202E\u2066-\u2069]|[\u{E0000}-\u{E007F}]/u;
+      // Bidi & Zero-Width Unicode injection + Tag Characters (U+E0000 - U+E007F)
+      const unicodeRegex = /(?:[\u200B-\u200D\uFEFF\u202A-\u202E\u2066-\u2069]|[\u{E0000}-\u{E007F}])/u;
       if (unicodeRegex.test(content)) {
         issues.push({
           rule: 'INJECTION_UNICODE_002',
           severity: 'critical',
           file: filename,
-          message: 'Hidden zero-width, bidirectional, or Unicode tag characters detected (adversarial prompt obfuscation / smuggling).'
+          message: 'Hidden zero-width, bidirectional Unicode, or ASCII-smuggling tag characters detected (adversarial prompt obfuscation).'
         });
       }
     }
